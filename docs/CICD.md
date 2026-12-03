@@ -22,8 +22,8 @@ captured in the [release runbook](release-runbook-2.0.md).
 
 Publishing only from `v*` tags: the `publish` job runs only for a `refs/tags/v*` push, and the
 build fails first if the tag does not match the package version. `workflow_dispatch` builds, tests
-and packs but never publishes. `NUGET_API_KEY` is a repository secret, shared with the unlist
-workflow. Unlisting the deprecated ghost ids is **not** part of
+and packs but never publishes. Publishing uses NuGet Trusted Publishing (see the `publish` job), so
+no long-lived nuget.org key is used for it. Unlisting the deprecated ghost ids is **not** part of
 this pipeline — it lives in its own manual-only workflow (see below), so it can never run on a tag
 or `master` push. The workflow token is read-only (`permissions: contents: read`).
 
@@ -44,7 +44,11 @@ or `master` push. The workflow token is read-only (`permissions: contents: read`
 7. **Tag guard** (tags only) — fails the build when the tag is not `v` + `<Version>` from
    [`src/Directory.Build.props`](../src/Directory.Build.props). The package version comes from the
    props file, not from the tag, and nuget.org versions can never be reused.
-8. **Upload** — `*.nupkg` and `*.snupkg` are uploaded as the `nuget-packages` artifact.
+8. **Version guard** (every trigger) — fails unless the number of `*.nupkg` files equals the number of
+   `src/` projects in the slnx, every file name ends in `.<Version>.nupkg`, and each has a matching
+   `.snupkg`. The tag guard checks only `SolTechnology.Core`; this catches a project that overrides
+   `<Version>` or one that failed to pack.
+9. **Upload** — `*.nupkg` and `*.snupkg` are uploaded as the `nuget-packages` artifact.
 
 ### `dreamtravel-tests` job
 
@@ -65,9 +69,23 @@ runner is fixed in the tests or their fixtures, never by weakening the job.
 
 ### `publish` job
 
-Runs after `build` and `dreamtravel-tests`, only for `v*` tags. It downloads the artifact and runs
-`dotnet nuget push ./artifacts/*.nupkg --skip-duplicate`, which also pushes the matching `.snupkg`
-symbol packages. To release, bump `<Version>` in `src/Directory.Build.props`, push it to `master`,
+Runs after `build` and `dreamtravel-tests`, only for `v*` tags. It downloads the artifact, logs in
+with `NuGet/login` and runs `dotnet nuget push ./artifacts/*.nupkg --skip-duplicate` with the key the
+login returns. The push also sends the matching `.snupkg` symbol packages.
+
+The credential is NuGet Trusted Publishing. The job's OIDC token buys a nuget.org API key that is
+valid for one hour. Only `publish` gets `id-token: write`; the workflow default stays
+`contents: read`. The nuget.org policy, owned by `AdrianStrugala`, names:
+
+- repository `AdrianStrugala/SolTechnology.Core`, workflow file `publishPackages.yml`, no environment;
+- scopes "new packages" and "new versions";
+- glob `SolTechnology.Core*` or none. `SolTechnology.Core.*` does not match the base ID
+  `SolTechnology.Core`, which is the first package the push sends.
+
+The `NUGET_USER` repository secret holds the nuget.org profile name of the policy owner. Renaming
+`publishPackages.yml` or moving the repository breaks the policy until it is edited; the move to the
+`sol-technology` organization needs a new policy for the new owner. There is no environment and no
+reviewer: the tag guard and the version guard replace them. To release, bump `<Version>` in `src/Directory.Build.props`, push it to `master`,
 then push the tag `v<Version>`.
 
 If `dreamtravel-tests` fails on a release tag, nothing has reached nuget.org yet: re-run the failed
@@ -85,6 +103,11 @@ published version of the eight ghost ids — `ApiClient`, `Story`, `Scheduler`, 
 unlists each with `dotnet nuget delete`. The ids are **hardcoded** in the job, so even a
 full-account key cannot unlist a supported package. The workflow token is read-only
 (`permissions: contents: read`).
+
+It needs `NUGET_API_KEY`, the only place that secret is used. Publishing no longer needs a key, so
+for an unlist run create a short-lived nuget.org key with only the "Unlist package" scope and a glob
+that covers only the ghost IDs. Save it as the secret, run the workflow, then delete the secret and
+revoke the key.
 
 ## Supply chain — pinned actions and vulnerable packages
 
@@ -110,15 +133,17 @@ full-account key cannot unlist a supported package. The workflow token is read-o
 ## Versioning policy
 
 - The shared package version lives once in [`src/Directory.Build.props`](../src/Directory.Build.props)
-  as `<Version>1.0.0</Version>` and every supported `src/*` project inherits it.
-- **One documented exception:** `SolTechnology.Core.Logging` overrides to `<Version>1.2.0</Version>`
-  because it was already published ahead of the rest; keeping its history monotonic requires a version
-  above `1.0.0`.
-- The deprecated ids (`Scheduler`, `Guards`) stay frozen at `0.5.0` and are `<IsPackable>false>`;
-  `ApiClient` and `Story` have no source in the repo.
+  as `<Version>2.0.0</Version>`, and no package overrides it. The Logging `1.2.0` exception of 1.x
+  ended with 2.0.
+- All packages move together. A consumer whose resolved `SolTechnology.Core.*` packages span more than
+  one major gets the `SOLCORE001` warning.
+- The deprecated ids (`Scheduler`, `Guards`) stay frozen at `0.5.0` and are `<IsPackable>false>`.
+  `ApiClient`, `Story`, `BlobStorage`, `Faker`, `Flow` and `Authentication` have no source and stay at
+  their last version.
+- 1.x hotfixes branch from the `v1.0.0` tag.
 
-To cut a new release, bump the shared version in `src/Directory.Build.props` (and Logging's override
-if it needs to move independently), then follow the [release runbook](release-runbook-2.0.md).
+To release, bump `<Version>`, push it to `master`, and follow the
+[release runbook](release-runbook-2.0.md).
 
 ---
 

@@ -8,8 +8,8 @@ Publishing is tag-only. The `publish` job runs only for a `v*` tag, after `build
 pass. There is no environment and no reviewer: the tag guard is the gate. It fails the run when the tag
 is not `v` plus `<Version>` from `src/Directory.Build.props`.
 
-2.0.0 publishes with the `NUGET_API_KEY` repository secret. Trusted Publishing replaces the key after
-the move to the `sol-technology` organization.
+The `publish` job uses NuGet Trusted Publishing: `NuGet/login` trades the job's OIDC token for a
+nuget.org key that is valid for one hour. [CICD.md](CICD.md#publish-job) describes the policy.
 
 Consumers upgrade with the [migration guide](migration-2.0.md).
 
@@ -22,9 +22,11 @@ Run it on the exact commit `<sha>` you will tag.
 1. `git merge-base --is-ancestor <sha> origin/master` succeeds, and the GitHub run for `<sha>` is green
    (`build`, `dreamtravel-tests`).
 2. `git show <sha>:src/Directory.Build.props | grep "<Version>"` shows `2.0.0`.
-3. On nuget.org, the `NUGET_API_KEY` key is not expired, its glob covers `SolTechnology.Core.*`, and it has
-   the "Push new packages and package versions" scope. `SolTechnology.Core.Auth` is a new ID, so a key
-   that can only push new versions fails on it.
+3. On nuget.org (*Trusted Publishing*), the policy is active, or temporarily active with its 7-day window
+   still open. It names `AdrianStrugala/SolTechnology.Core`, workflow `publishPackages.yml`, no environment,
+   scopes new packages and new versions, glob `SolTechnology.Core*` or none. `SolTechnology.Core.Auth` is a
+   new ID, so a policy without the "new packages" scope fails on it. The `NUGET_USER` repository secret
+   holds the policy owner's nuget.org profile name.
 4. No Dependabot PR has merged since the last green run without its floor line in `CHANGELOG.md`.
 5. Tag exactly:
    ```bash
@@ -42,16 +44,17 @@ Run it on the exact commit `<sha>` you will tag.
 `SolTechnology.Core.2.0.0.nupkg` is first and `SolTechnology.Core.Auth.2.0.0.nupkg` is about fifth. A key
 that rejects the new ID leaves a few packages published and the rest missing. To recover:
 
-1. Fix the cause: the key scope, the glob, or an expired key (create a new key and update the secret).
-2. Use **Re-run failed jobs** on the same run. The artifact is reused, and `--skip-duplicate` skips what is
-   already up.
+1. Fix the cause: the policy scope, the glob, `NUGET_USER`, or an expired 7-day window.
+2. Use **Re-run failed jobs** on the same run. The artifact is reused, a new OIDC token buys a new key, and
+   `--skip-duplicate` skips what is already up.
 3. Never delete and re-push the tag after any package reached nuget.org.
+4. Never put a long-lived key back into the `publish` job to "get it out".
 
 ---
 
 ## 3. Verify the publish
 
-- [ ] The `publish` job for `v2.0.0` succeeded.
+- [ ] The `publish` job for `v2.0.0` succeeded, and its log shows the `NuGet login` step.
 - [ ] Each of the 20 package pages shows version `2.0.0`, the package icon, and its README. The README links
       are absolute and point at `docs/` on the `v2.0.0` tag.
 - [ ] `SolTechnology.Core.Auth` exists at `2.0.0`. It is a new ID, the rename of
@@ -81,3 +84,6 @@ that rejects the new ID leaves a few packages published and the rest missing. To
 ## 5. Post-release
 
 - [ ] The `README.md` badges show `2.0.0`, including `SolTechnology.Core.Auth`.
+- [ ] After the publish went through `NuGet login`: delete the `NUGET_API_KEY` repository secret and revoke
+      the key on nuget.org. Run the optional unlist (section 4) before that, or later with a new short-lived
+      key as [CICD.md](CICD.md) describes.

@@ -269,7 +269,7 @@ edits; **mixed** = both, in the order the step gives.
 | 01 | Push `master`, pass CI on GitHub, transfer the repository, and set up the nuget.org organization | [`steps/01-transfer-repository-and-nuget-org.md`](2026-11-02-org-transfer-and-2-0-release/steps/01-transfer-repository-and-nuget-org.md) | **owner-only** | to-do |
 | 02 | License, authorship, and repository URLs for the organization | [`steps/02-license-authorship-and-repository-urls.md`](2026-11-02-org-transfer-and-2-0-release/steps/02-license-authorship-and-repository-urls.md) | agent (owner pushes) | to-do |
 | 03 | Org repository hygiene — security settings, presentation, and ghost-ID deprecations (no ruleset) | [`steps/03-org-repository-hygiene.md`](2026-11-02-org-transfer-and-2-0-release/steps/03-org-repository-hygiene.md) | mixed (mostly owner) | to-do |
-| 04 | Switch publishing to NuGet Trusted Publishing (no environment) | [`steps/04-switch-to-trusted-publishing.md`](2026-11-02-org-transfer-and-2-0-release/steps/04-switch-to-trusted-publishing.md) | mixed | to-do |
+| 04 | Switch publishing to NuGet Trusted Publishing (no environment) | [`steps/04-switch-to-trusted-publishing.md`](2026-11-02-org-transfer-and-2-0-release/steps/04-switch-to-trusted-publishing.md) | mixed | in-progress |
 | 05 | Release 2.0.0 | [`steps/05-release-2-0-0.md`](2026-11-02-org-transfer-and-2-0-release/steps/05-release-2-0-0.md) | mixed | in-progress |
 | 06 | Retrospective | [`steps/06-retrospective.md`](2026-11-02-org-transfer-and-2-0-release/steps/06-retrospective.md) | agent (owner confirms `completed`) | to-do |
 

@@ -135,5 +135,12 @@ the API-key publish; step 04 updates it to Trusted Publishing. The pre-tag check
 04 in `<sha>`) and item 4 (the nuget.org policy); the owner checks instead that the key is not expired and that
 its glob `SolTechnology.Core.*` may push new packages, because `SolTechnology.Core.Auth` is a new ID.
 
+Update, 2026-12-03: the API-key publish failed with 403 on `SolTechnology.Core.2.0.0.nupkg`, the first package
+(run `47111146643`); nothing reached nuget.org. The owner switched to Trusted Publishing at once (step 04,
+deviation "Trusted Publishing before the transfer"). So the `NuGet/login` step and the policy checks of the
+original plan apply again, with the policy for `AdrianStrugala/SolTechnology.Core`. Because no package was
+published, `v2.0.0` moved from `7fb91d72` to the commit with the workflow change. The key is revoked after the
+publish succeeds through `NuGet/login`, as planned.
+
 Phase A of step 01 passed on 2026-12-03: run `47099341766` for `cfd124d1` has `build` and `dreamtravel-tests`
 green, the first green `master` since 2026-11-05.

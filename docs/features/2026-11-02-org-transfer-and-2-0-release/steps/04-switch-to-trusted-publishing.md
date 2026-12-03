@@ -1,7 +1,7 @@
 ---
 spec: 2026-11-02-org-transfer-and-2-0-release
 step: 04
-status: to-do
+status: in-progress
 ---
 
 # Step 04: Switch publishing to NuGet Trusted Publishing (no environment)
@@ -108,3 +108,18 @@ RQ2 (user, 2026-11-02): there is no `v2.0.0-rc.1` dry run, because the version c
 - none (Q10 resolved by the user on 2026-11-02; no environment and no reviewer, owner 2026-11-03 and 2026-11-10; RQ2 resolved: no rc dry run)
 
 ## Deviations
+
+### Trusted Publishing before the transfer
+
+**Original plan:** After the transfer (step 01), the owner creates a policy owned by the organization
+`SolTechnology` for `sol-technology/SolTechnology.Core`, and the agent edits the workflow; step 05 is the first
+publish through it.
+
+**Actual implementation:** On 2026-12-03 the API-key publish of `v2.0.0` failed with 403 on the first package
+(run `47111146643`, nothing reached nuget.org), and the owner chose: "to zróbmy to od razu przez to trusted".
+The workflow and `docs/CICD.md` changes land now, before the transfer. The policy is owned by the user
+`AdrianStrugala` and names `AdrianStrugala/SolTechnology.Core`, `publishPackages.yml`, no environment, new
+packages and new versions, glob `SolTechnology.Core*` or none. This step stays `in-progress`: after the transfer
+the owner creates the organization policy listed above, because a policy naming `AdrianStrugala` never matches a
+run in the organization repository, and `docs/CICD.md` then names the organization. The version-guard check on a
+throwaway branch is not run yet.
