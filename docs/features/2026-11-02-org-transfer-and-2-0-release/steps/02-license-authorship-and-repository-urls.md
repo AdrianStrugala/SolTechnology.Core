@@ -29,7 +29,7 @@ merged during plan review (RQ11):
 - `src/Directory.Build.props` — EDIT — `:25` `<Authors>Adrian Strugala / Sol Technology</Authors>`, `:27` `<Copyright>© 2026 Adrian Strugala / Sol Technology</Copyright>`, `:28,30` repository and project URLs
 - `sample-tale-code-apps/DreamTravel/Directory.Build.props` — EDIT — `:5` `<Authors>Adrian Strugala / Sol Technology</Authors>`, `:6` repository URL (premortem trigger: a second `Directory.Build.props`)
 - `src/SolTechnology.Core.Guards/SolTechnology.Core.Guards.csproj`, `src/SolTechnology.Core.Scheduler/SolTechnology.Core.Scheduler.csproj` — EDIT — their repository URL (not packable; consistency only)
-- `README.md` — EDIT — 25 occurrences: `:18` stats badge (raw `master` URL, Q7), `:20` Actions badge, the package tables `:73-104`, and the doc links
+- `README.md` — EDIT — the two badge lines only (resync 2026-12-03: the doc links are relative now): `:14` stats badge (raw `master` URL, Q7) and `:16` Actions badge (link and image)
 - `docs/CQRS.md` (3), `docs/Tale.md` (2), `docs/theAutomation.md` (4), `docs/theQuality.md` (3; SHA permalinks keep working through the redirect, update the owner anyway) — EDIT
 - `sample-tale-code-apps/DreamTravel/README.md` — EDIT — `:29` clone URL
 - `.github/ISSUE_TEMPLATE/config.yml` — EDIT — `:4` security policy link, `:7` README link (RRM-15)

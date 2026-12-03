@@ -1,23 +1,20 @@
-
-
 <p align="center">
-    <img alt="SolTechnology-logo" src="./docs/logo.png" width="200">
-</p>
-
-<h2 align="center">
-  SolTechnology.Core
-</h2>
-
-<p align="center">
- <a>Modern readable coding</a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/logo-dark.png">
+    <img alt="SolTechnology / Core" src="./docs/logo.png" width="300">
+  </picture>
 </p>
 
 <p align="center">
- <a href="https://dotnet.microsoft.com/download/dotnet/10.0"><img src="https://img.shields.io/badge/.NET-10.0-512BD4?logo=microsoft"></a>
-<a href="https://www.nuget.org/packages?q=SolTechnology">
-  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FAdrianStrugala%2FSolTechnology.Core%2Fmaster%2Fnuget-stats.json&query=%24.totals.downloads&label=NuGet%20Downloads&logo=nuget&color=blue&suffix=%20total">
-</a>
- <a href="https://github.com/AdrianStrugala/SolTechnology.Core/actions"><img src="https://img.shields.io/github/actions/workflow/status/AdrianStrugala/SolTechnology.Core/publishPackages.yml?branch=master&logo=github&label=build%26tests"></a>
+  Modern readable coding
+</p>
+
+<p align="center">
+ <a href="https://dotnet.microsoft.com/download/dotnet/10.0"><img src="https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&labelColor=0B1F33"></a>
+ <a href="https://www.nuget.org/packages?q=SolTechnology.Core"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FAdrianStrugala%2FSolTechnology.Core%2Fmaster%2Fnuget-stats.json&query=%24.totals.downloads&label=NuGet%20Downloads&logo=nuget&color=blue&suffix=%20total&labelColor=0B1F33"></a>
+ <br>
+ <a href="https://github.com/AdrianStrugala/SolTechnology.Core/actions/workflows/publishPackages.yml"><img src="https://img.shields.io/github/actions/workflow/status/AdrianStrugala/SolTechnology.Core/publishPackages.yml?branch=master&label=Build%26Tests&logo=github&labelColor=0B1F33"></a>
+ <a href="./LICENSE"><img src="https://img.shields.io/badge/licence-MIT-2F7D7A.svg?labelColor=0B1F33"></a>
 </p>
 
 <i>
@@ -65,24 +62,24 @@ sample shows them together.
 
 ## Core Libraries
 
-The SolTechnology.Core repository contains a set of shared libraries. This is a foundation for CQRS-driven applications using basic Azure technologies. The libraries support a modern coding approach presented in the example applications.
+The SolTechnology.Core repository contains a set of shared libraries. This is a foundation for CQRS-driven ASP.NET Core applications, with SQL Server, Redis and Azure. The libraries support a modern coding approach presented in the example applications.
 
 
 | Documentation                                                                                                    | Tags                                   | NuGet                                                                                                                                                   |
 |------------------------------------------------------------------------------------------------------------|----------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Core (foundation)](https://github.com/AdrianStrugala/SolTechnology.Core/tree/master/docs/Core.md) | `Result`, `Error`, `Foundation`        | <a href="https://www.nuget.org/packages/SolTechnology.Core/"><img src="https://badgen.net/nuget/v/SolTechnology.Core?icon=nuget&color=blue"></a>                       |
-| [API](https://github.com/AdrianStrugala/SolTechnology.Core/tree/master/docs/Api.md)                        | `API`, `Web`, `Controllers`            | <a href="https://www.nuget.org/packages/SolTechnology.Core.Api/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.Api?icon=nuget&color=blue"></a>               |
-| [HTTP](https://github.com/AdrianStrugala/SolTechnology.Core/tree/master/docs/Clients.md)           | `HTTP`, `Client`, `REST`               | <a href="https://www.nuget.org/packages/SolTechnology.Core.HTTP/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.HTTP?icon=nuget&color=blue"></a>    |
-| [AUID](https://github.com/AdrianStrugala/SolTechnology.Core/tree/master/docs/AUID.md)                      | `GUID`, `UUID`, `ID`, `Identifier`     | <a href="https://www.nuget.org/packages/SolTechnology.Core.AUID/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.AUID?icon=nuget&color=blue"></a>             |
-| [Auth](https://github.com/AdrianStrugala/SolTechnology.Core/tree/master/docs/Auth.md)                      | `Auth`, `Security`, `Basic`, `API key`              | <a href="https://www.nuget.org/packages/SolTechnology.Core.Auth/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.Auth?icon=nuget&color=blue"></a> |
-| [Blob Storage](https://github.com/AdrianStrugala/SolTechnology.Core/tree/master/docs/Blob.md)              | `Azure`, `Blob`, `Storage`, `no-SQL`             | <a href="https://www.nuget.org/packages/SolTechnology.Core.Blob/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.Blob?icon=nuget&color=blue"></a> |
-| [Cache](https://github.com/AdrianStrugala/SolTechnology.Core/tree/master/docs/Cache.md)                    | `Cache`, `Memory`, `Performance`       | <a href="https://www.nuget.org/packages/SolTechnology.Core.Cache/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.Cache?icon=nuget&color=blue"></a>           |
-| [CQRS](https://github.com/AdrianStrugala/SolTechnology.Core/tree/master/docs/CQRS.md)                      | `CQRS`, `Patterns`, `Architecture`     | <a href="https://www.nuget.org/packages/SolTechnology.Core.CQRS/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.CQRS?icon=nuget&color=blue"></a>             |
-| [Hangfire](https://github.com/AdrianStrugala/SolTechnology.Core/tree/master/docs/Hangfire.md)              | `Hangfire`, `Events`, `Jobs`, `Cron`   | <a href="https://www.nuget.org/packages/SolTechnology.Core.Hangfire/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.Hangfire?icon=nuget&color=blue"></a>       |
-| [Tale Framework](https://github.com/AdrianStrugala/SolTechnology.Core/tree/master/docs/Tale.md)          | `Workflow`, `Interactive`, `Tale Code` | <a href="https://www.nuget.org/packages/SolTechnology.Core.Tale/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.Tale?icon=nuget&color=blue"></a>             |
-| [Logging](https://github.com/AdrianStrugala/SolTechnology.Core/tree/master/docs/Log.md)                    | `Logging`, `Diagnostics`, `Tracing`    | <a href="https://www.nuget.org/packages/SolTechnology.Core.Logging/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.Logging?icon=nuget&color=blue"></a>       |
-| [Message Bus](https://github.com/AdrianStrugala/SolTechnology.Core/tree/master/docs/Bus.md)                | `Azure`, `Messaging`, `Async`, `Queue`          | <a href="https://www.nuget.org/packages/SolTechnology.Core.MessageBus/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.MessageBus?icon=nuget&color=blue"></a>  |
-| [SQL Database](https://github.com/AdrianStrugala/SolTechnology.Core/tree/master/docs/SQL.md)               | `Database`, `SQL`, `ORM`, `Dapper`, `EF`               | <a href="https://www.nuget.org/packages/SolTechnology.Core.SQL/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.SQL?icon=nuget&color=blue"></a>           |
+| [Core (foundation)](docs/Core.md) | `Result`, `Error`, `Foundation`        | <a href="https://www.nuget.org/packages/SolTechnology.Core/"><img src="https://badgen.net/nuget/v/SolTechnology.Core?icon=nuget&color=blue"></a>                       |
+| [API](docs/Api.md)                        | `API`, `Web`, `Controllers`            | <a href="https://www.nuget.org/packages/SolTechnology.Core.Api/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.Api?icon=nuget&color=blue"></a>               |
+| [HTTP](docs/Clients.md)           | `HTTP`, `Client`, `Resilience`         | <a href="https://www.nuget.org/packages/SolTechnology.Core.HTTP/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.HTTP?icon=nuget&color=blue"></a>    |
+| [AUID](docs/AUID.md)                      | `GUID`, `UUID`, `ID`, `Identifier`     | <a href="https://www.nuget.org/packages/SolTechnology.Core.AUID/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.AUID?icon=nuget&color=blue"></a>             |
+| [Auth](docs/Auth.md)                      | `Auth`, `Security`, `API key`                       | <a href="https://www.nuget.org/packages/SolTechnology.Core.Auth/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.Auth?icon=nuget&color=blue"></a> |
+| [Blob Storage](docs/Blob.md)              | `Azure`, `Blob`, `Storage`, `no-SQL`             | <a href="https://www.nuget.org/packages/SolTechnology.Core.Blob/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.Blob?icon=nuget&color=blue"></a> |
+| [Cache](docs/Cache.md)                    | `Cache`, `Memory`, `Redis`, `Lock`     | <a href="https://www.nuget.org/packages/SolTechnology.Core.Cache/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.Cache?icon=nuget&color=blue"></a>           |
+| [CQRS](docs/CQRS.md)                      | `CQRS`, `Patterns`, `Architecture`     | <a href="https://www.nuget.org/packages/SolTechnology.Core.CQRS/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.CQRS?icon=nuget&color=blue"></a>             |
+| [Hangfire](docs/Hangfire.md)              | `Hangfire`, `Events`, `Jobs`, `Cron`   | <a href="https://www.nuget.org/packages/SolTechnology.Core.Hangfire/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.Hangfire?icon=nuget&color=blue"></a>       |
+| [Tale Framework](docs/Tale.md)          | `Workflow`, `Interactive`, `Tale Code` | <a href="https://www.nuget.org/packages/SolTechnology.Core.Tale/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.Tale?icon=nuget&color=blue"></a>             |
+| [Logging](docs/Log.md)                    | `Logging`, `Chronicle`, `Tracing`      | <a href="https://www.nuget.org/packages/SolTechnology.Core.Logging/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.Logging?icon=nuget&color=blue"></a>       |
+| [Message Bus](docs/Bus.md)                | `Azure`, `Messaging`, `Async`, `Queue`          | <a href="https://www.nuget.org/packages/SolTechnology.Core.MessageBus/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.MessageBus?icon=nuget&color=blue"></a>  |
+| [SQL Database](docs/SQL.md)               | `Database`, `SQL`, `ORM`, `Dapper`, `EF`               | <a href="https://www.nuget.org/packages/SolTechnology.Core.SQL/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.SQL?icon=nuget&color=blue"></a>           |
 
 > 📦 [Deprecated libraries](dontreadme.md)
 
@@ -90,18 +87,18 @@ The SolTechnology.Core repository contains a set of shared libraries. This is a 
 
 ### Testing companions
 
-Modular NUnit `.Testing` packages for component / integration tests — one companion per concern, all on
+Modular NUnit `.Testing` packages for component / integration tests, one companion per concern, all on
 the shared `SolTechnology.Core.Testing` foundation. Reference from test projects only.
 
 | Documentation                                                                                                              | Tags                                   | NuGet                                                                                                                                                                       |
 |----------------------------------------------------------------------------------------------------------------------------|----------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Testing (foundation)](https://github.com/AdrianStrugala/SolTechnology.Core/tree/master/docs/Testing.md)                   | `Testing`, `NUnit`, `AutoFixture`      | <a href="https://www.nuget.org/packages/SolTechnology.Core.Testing/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.Testing?icon=nuget&color=blue"></a>                     |
-| [API Testing](https://github.com/AdrianStrugala/SolTechnology.Core/tree/master/docs/API.Testing.md)                        | `TestServer`, `Integration`            | <a href="https://www.nuget.org/packages/SolTechnology.Core.API.Testing/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.API.Testing?icon=nuget&color=blue"></a>             |
-| [SQL Testing](https://github.com/AdrianStrugala/SolTechnology.Core/tree/master/docs/SQL.Testing.md)                        | `SQL`, `Postgres`, `Testcontainers`    | <a href="https://www.nuget.org/packages/SolTechnology.Core.SQL.Testing/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.SQL.Testing?icon=nuget&color=blue"></a>             |
-| [HTTP Testing](https://github.com/AdrianStrugala/SolTechnology.Core/tree/master/docs/HTTP.Testing.md)                      | `HTTP`, `WireMock`, `Mocks`            | <a href="https://www.nuget.org/packages/SolTechnology.Core.HTTP.Testing/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.HTTP.Testing?icon=nuget&color=blue"></a>           |
-| [Redis Testing](https://github.com/AdrianStrugala/SolTechnology.Core/tree/master/docs/Redis.Testing.md)                    | `Redis`, `Cache`, `Testcontainers`     | <a href="https://www.nuget.org/packages/SolTechnology.Core.Redis.Testing/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.Redis.Testing?icon=nuget&color=blue"></a>         |
-| [Blob Storage Testing](https://github.com/AdrianStrugala/SolTechnology.Core/tree/master/docs/Blob.Testing.md)       | `Azure`, `Blob`, `Azurite`             | <a href="https://www.nuget.org/packages/SolTechnology.Core.Blob.Testing/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.Blob.Testing?icon=nuget&color=blue"></a> |
-| [Service Bus Testing](https://github.com/AdrianStrugala/SolTechnology.Core/tree/master/docs/ServiceBus.Testing.md)         | `Azure`, `Service Bus`, `Emulator`     | <a href="https://www.nuget.org/packages/SolTechnology.Core.ServiceBus.Testing/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.ServiceBus.Testing?icon=nuget&color=blue"></a> |
+| [Testing (foundation)](docs/Testing.md)                   | `Testing`, `NUnit`, `AutoFixture`      | <a href="https://www.nuget.org/packages/SolTechnology.Core.Testing/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.Testing?icon=nuget&color=blue"></a>                     |
+| [API Testing](docs/API.Testing.md)                        | `TestServer`, `Integration`            | <a href="https://www.nuget.org/packages/SolTechnology.Core.API.Testing/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.API.Testing?icon=nuget&color=blue"></a>             |
+| [SQL Testing](docs/SQL.Testing.md)                        | `SQL`, `Postgres`, `Testcontainers`    | <a href="https://www.nuget.org/packages/SolTechnology.Core.SQL.Testing/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.SQL.Testing?icon=nuget&color=blue"></a>             |
+| [HTTP Testing](docs/HTTP.Testing.md)                      | `HTTP`, `WireMock`, `Mocks`            | <a href="https://www.nuget.org/packages/SolTechnology.Core.HTTP.Testing/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.HTTP.Testing?icon=nuget&color=blue"></a>           |
+| [Redis Testing](docs/Redis.Testing.md)                    | `Redis`, `Cache`, `Testcontainers`     | <a href="https://www.nuget.org/packages/SolTechnology.Core.Redis.Testing/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.Redis.Testing?icon=nuget&color=blue"></a>         |
+| [Blob Storage Testing](docs/Blob.Testing.md)       | `Azure`, `Blob`, `Azurite`             | <a href="https://www.nuget.org/packages/SolTechnology.Core.Blob.Testing/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.Blob.Testing?icon=nuget&color=blue"></a> |
+| [Service Bus Testing](docs/ServiceBus.Testing.md)         | `Azure`, `Service Bus`, `Emulator`     | <a href="https://www.nuget.org/packages/SolTechnology.Core.ServiceBus.Testing/"><img src="https://badgen.net/nuget/v/SolTechnology.Core.ServiceBus.Testing?icon=nuget&color=blue"></a> |
 
 
 
@@ -151,6 +148,6 @@ Enjoy your reading!
 </p>
 
 
-[1. The Design](https://github.com/AdrianStrugala/SolTechnology.Core/tree/master/docs/theDesign.md) \
-[2. The Automation](https://github.com/AdrianStrugala/SolTechnology.Core/tree/master/docs/theAutomation.md) \
-[3. The Quality](https://github.com/AdrianStrugala/SolTechnology.Core/tree/master/docs/theQuality.md)
+[1. The Design](docs/theDesign.md) \
+[2. The Automation](docs/theAutomation.md) \
+[3. The Quality](docs/theQuality.md)
