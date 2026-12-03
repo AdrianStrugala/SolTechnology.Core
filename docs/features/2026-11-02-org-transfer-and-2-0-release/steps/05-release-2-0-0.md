@@ -152,3 +152,12 @@ green, the first green `master` since 2026-11-05.
 **Actual implementation:** The owner removed the quick start on 2026-12-03 ("wywal ten quickstart, jest
 brzydki"). The README's Tale Code section now shows the query folder, the tale's `Tell()` and the same flow
 as a plain handler. That criterion has nothing left to build.
+
+### The interim key was already invalid
+
+**Original plan:** Revoke the `NUGET_API_KEY` key on nuget.org after the publish succeeds through `NuGet/login`.
+
+**Actual implementation:** The publish through `NuGet/login` succeeded on 2026-12-03 (run `47118583018`: 20 packages
+and 20 symbol packages created; all 20 IDs show 2.0.0 on nuget.org). The owner reported the same day: "niewazny
+jest stary klucz". The key had already expired, which explains the 403 of run `47111146643`, so there is nothing
+to revoke on nuget.org. The `NUGET_API_KEY` repository secret still has to be deleted.
