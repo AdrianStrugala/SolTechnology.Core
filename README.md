@@ -26,45 +26,11 @@
 </p>
 </i>
 
-## Quick start
-
-Add the CQRS package to a web project (`dotnet new web`):
-
-```bash
-dotnet add package SolTechnology.Core.CQRS
-```
-
-Register the handlers, then send a query through `IMediator` and get a `Result` back:
-
-```csharp
-using SolTechnology.Core;
-using SolTechnology.Core.CQRS;
-
-var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddSolCQRS(o => o.RegisterQueriesFromAssembly(typeof(Greet).Assembly));
-var app = builder.Build();
-app.MapGet("/hello/{name}", async (string name, IMediator mediator, CancellationToken ct) =>
-    (await mediator.Send(new Greet { Name = name }, ct)).Data);
-app.Run();
-
-public class Greet : IQuery<string> { public string Name { get; set; } = ""; }
-
-public class GreetHandler : IQueryHandler<Greet, string>
-{
-    public Task<Result<string>> Handle(Greet query, CancellationToken cancellationToken) =>
-        Task.FromResult<Result<string>>($"Hello, {query.Name}!");
-}
-```
-
-Validation, logging, events, and the other packages build on the same pattern; start with
-[CQRS](docs/CQRS.md) and [Core](docs/Core.md). The [DreamTravel](sample-tale-code-apps/DreamTravel/README.md)
-sample shows them together.
-
-Upgrading from 1.x? Take a look at the [2.0 migration guide](docs/migration-2.0.md).
-
 ## Core Libraries
 
 The SolTechnology.Core repository contains a set of shared libraries. This is a foundation for CQRS-driven ASP.NET Core applications, with SQL Server, Redis and Azure. The libraries support a modern coding approach presented in the example applications.
+
+Upgrading from 1.x? Take a look at the [2.0 migration guide](docs/migration-2.0.md).
 
 
 |    | Documentation                                                                                                    | Tags                                   | NuGet                                                                                                                                                   |
@@ -123,26 +89,63 @@ The sample application is the most common case that came to my mind. It's built 
 ![design](./docs/taleCodeArchitecture.png)
 
 <p>
-<b>Code design is the main goal</b> of Tale Code. Logical flow and code structure are described in detail, and it reads like a well-written story:
+<b>Code design is the main goal</b> of Tale Code. Logical flow and code structure are described in detail, and it reads like a well-written story.
+
+Take a look at one query from the sample. The query, its result and the handler live in one folder:
+
+```
+CalculateBestPath/
+├── CalculateBestPathQuery.cs
+├── CalculateBestPathResult.cs
+├── CalculateBestPathContext.cs
+├── CalculateBestPathTale.cs        ← the handler
+└── Chapters/
+    ├── 0.InitiateContext.cs
+    ├── 1.DownloadRoadData.cs
+    ├── 2.FindProfitablePath.cs
+    ├── 3.SolveTsp.cs
+    ├── 4.FormCalculateBestPathResult.cs
+    └── JustOrderCities.cs
+```
+
+The handler tells the story. Each chapter is one class with one job:
 
 ```csharp
-public class CalculateBestPathTale(IServiceProvider serviceProvider, ILogger<CalculateBestPathTale> logger)
-    : TaleHandler<CalculateBestPathQuery, CalculateBestPathContext, CalculateBestPathResult>(serviceProvider, logger),
-      IQueryHandler<CalculateBestPathQuery, CalculateBestPathResult>
+protected override Tale<CalculateBestPathResult> Tell() =>
+    Open<InitiateContext>()
+        .Expect(ctx => ctx.NoOfCities > 1,
+                new NotFoundError { Message = "A route needs at least two cities." })
+        .Read<DownloadRoadData>()
+        .Read<FindProfitablePath>()
+        .Otherwise<JustOrderCities>()      // no profitable route → just order by distance
+        .Read<SolveTsp>()
+        .WhenLost(error => logger.LogWarning("Best path calculation failed: {Error}", error.Message))
+        .Read<FormCalculateBestPathResult>()
+        .Finale(ctx => ctx.Output);
+```
+
+The same flow in a plain handler, without Tale:
+
+```csharp
+public async Task<Result<CalculateBestPathResult>> Handle(CalculateBestPathQuery query, CancellationToken ct)
 {
-    protected override Tale<CalculateBestPathResult> Tell() =>
-        Open<InitiateContext>()
-            .Expect(ctx => ctx.NoOfCities > 1,
-                    new NotFoundError { Message = "A route needs at least two cities." })
-            .Read<DownloadRoadData>()
-            .Read<FindProfitablePath>()
-            .Otherwise<JustOrderCities>()      // no profitable route → just order by distance
-            .Read<SolveTsp>()
-            .WhenLost(error => logger.LogWarning("Best path calculation failed: {Error}", error.Message))
-            .Read<FormCalculateBestPathResult>()
-            .Finale(ctx => ctx.Output);
+    var context = InitiateContext(query);
+
+    var result = context.NoOfCities > 1
+        ? Result.Success()
+        : Result.Fail(new NotFoundError { Message = "A route needs at least two cities." });
+    if (result.IsSuccess) result = await DownloadRoadData(context, ct);
+    if (result.IsSuccess) result = FindProfitablePath(context);
+    if (result.IsFailure) result = JustOrderCities(context);   // Otherwise: recovers from any earlier failure
+    if (result.IsSuccess) result = SolveTsp(context);
+    if (result.IsFailure) logger.LogWarning("Best path calculation failed: {Error}", result.Error!.Message);
+    if (result.IsSuccess) result = FormCalculateBestPathResult(context);
+
+    return result.IsSuccess ? context.Output : result.Error!;
 }
 ```
+
+It works, but the flow hides between the `if`s.
 
 
 I have summarized the knowledge and decisions into three chapters.\

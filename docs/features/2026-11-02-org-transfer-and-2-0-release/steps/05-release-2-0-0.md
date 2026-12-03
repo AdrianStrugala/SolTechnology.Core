@@ -144,3 +144,11 @@ publish succeeds through `NuGet/login`, as planned.
 
 Phase A of step 01 passed on 2026-12-03: run `47099341766` for `cfd124d1` has `build` and `dreamtravel-tests`
 green, the first green `master` since 2026-11-05.
+
+### README quick start removed
+
+**Original plan:** A fresh project with `SolTechnology.Core.CQRS` 2.0.0 builds the `README.md` quick start.
+
+**Actual implementation:** The owner removed the quick start on 2026-12-03 ("wywal ten quickstart, jest
+brzydki"). The README's Tale Code section now shows the query folder, the tale's `Tell()` and the same flow
+as a plain handler. That criterion has nothing left to build.
