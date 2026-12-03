@@ -61,6 +61,9 @@ internal sealed class ChronicleHTTPHandler(IChronicle chronicle, string clientNa
         }
     }
 
+    // HttpClient arms its timer before this handler runs and the timer works in coarse ticks, so it can fire just under clientTimeout here.
+    private static readonly TimeSpan TimerSlack = TimeSpan.FromMilliseconds(50);
+
     private bool IsClientTimeout(long started)
-        => clientTimeout != Timeout.InfiniteTimeSpan && Stopwatch.GetElapsedTime(started) >= clientTimeout;
+        => clientTimeout != Timeout.InfiniteTimeSpan && Stopwatch.GetElapsedTime(started) >= clientTimeout - TimerSlack;
 }

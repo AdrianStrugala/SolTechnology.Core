@@ -103,8 +103,8 @@ request snapshots share. Retries are therefore one step with `Attempts=3`, not t
 calls in a loop aggregate per client and method for the N+1 hint. A 5xx final response or an
 exception fails the step and a 4xx stays `Ok`. A cancellation is `Cancelled` only when it is the
 caller's: the handler sees `HttpClient`'s linked token, so a cancellation with an inner
-`TimeoutException`, or one after the client's `HttpClient.Timeout` (none when Polly owns the
-deadline), fails the step with `TimeoutException`. The path and query are never recorded, because
+`TimeoutException`, or one after the client's `HttpClient.Timeout` less 50 ms of timer slack (none
+when Polly owns the deadline), fails the step with `TimeoutException`. The path and query are never recorded, because
 they carry personal data. Outside a Chronicle root the handlers record nothing and allocate no
 counter.
 
