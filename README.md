@@ -60,6 +60,8 @@ Validation, logging, events, and the other packages build on the same pattern; s
 [CQRS](docs/CQRS.md) and [Core](docs/Core.md). The [DreamTravel](sample-tale-code-apps/DreamTravel/README.md)
 sample shows them together.
 
+Upgrading from 1.x? Take a look at the [2.0 migration guide](docs/migration-2.0.md).
+
 ## Core Libraries
 
 The SolTechnology.Core repository contains a set of shared libraries. This is a foundation for CQRS-driven ASP.NET Core applications, with SQL Server, Redis and Azure. The libraries support a modern coding approach presented in the example applications.

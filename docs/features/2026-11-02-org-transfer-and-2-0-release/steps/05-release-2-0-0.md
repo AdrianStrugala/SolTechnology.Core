@@ -1,7 +1,7 @@
 ---
 spec: 2026-11-02-org-transfer-and-2-0-release
 step: 05
-status: to-do
+status: in-progress
 ---
 
 # Step 05: Release 2.0.0
@@ -119,3 +119,21 @@ login step (AR-5).
 - none
 
 ## Deviations
+
+### Release before the organization transfer
+
+**Original plan:** Step 05 runs after steps 01–04: the repository lives in `sol-technology`, the URLs and
+authors point at the organization (02), and the publish job uses Trusted Publishing through `NuGet/login` (04).
+
+**Actual implementation:** The owner chose on 2026-12-03 to release first: "Najpierw release 2.0.0 z obecnego
+repo AdrianStrugala (kluczem NUGET_API_KEY), transfer później". Steps 01 (phase B), 02, 03 and 04 stay `to-do`
+and run after the release. The tag is cut in `AdrianStrugala/SolTechnology.Core`, and the existing
+`NUGET_API_KEY` publishes. So the package pages link `AdrianStrugala/SolTechnology.Core` (GitHub redirects after
+the transfer), the authors stay "Adrian Strugala", and there is no `NuGet/login` step. The key is not revoked
+in this step; step 04 revokes it once Trusted Publishing has published. `docs/release-runbook-2.0.md` describes
+the API-key publish; step 04 updates it to Trusted Publishing. The pre-tag checklist drops item 2 (steps 02 and
+04 in `<sha>`) and item 4 (the nuget.org policy); the owner checks instead that the key is not expired and that
+its glob `SolTechnology.Core.*` may push new packages, because `SolTechnology.Core.Auth` is a new ID.
+
+Phase A of step 01 passed on 2026-12-03: run `47099341766` for `cfd124d1` has `build` and `dreamtravel-tests`
+green, the first green `master` since 2026-11-05.

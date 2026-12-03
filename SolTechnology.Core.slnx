@@ -12,6 +12,8 @@
     <File Path="docs/Cron.md" />
     <File Path="docs/Guards.md" />
     <File Path="docs/Log.md" />
+    <File Path="docs/migration-2.0.md" />
+    <File Path="docs/release-runbook-2.0.md" />
     <File Path="docs/SQL.md" />
     <File Path="docs/Tale.md" />
     <File Path="docs/theAutomation.md" />

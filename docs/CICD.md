@@ -5,7 +5,7 @@ entry point is [`.github/workflows/publishPackages.yml`](../.github/workflows/pu
 Unlisting the deprecated ghost ids lives in a separate, manual-only workflow,
 [`.github/workflows/unlistDeprecatedPackages.yml`](../.github/workflows/unlistDeprecatedPackages.yml),
 so a normal release publish can never reach it. The manual release steps that CI cannot perform are
-captured in the [release runbook](release-runbook-1.0.md).
+captured in the [release runbook](release-runbook-2.0.md).
 
 ---
 
@@ -118,7 +118,7 @@ full-account key cannot unlist a supported package. The workflow token is read-o
   `ApiClient` and `Story` have no source in the repo.
 
 To cut a new release, bump the shared version in `src/Directory.Build.props` (and Logging's override
-if it needs to move independently), then follow the [release runbook](release-runbook-1.0.md).
+if it needs to move independently), then follow the [release runbook](release-runbook-2.0.md).
 
 ---
 
