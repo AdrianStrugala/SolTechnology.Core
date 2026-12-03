@@ -1,3 +1,4 @@
+using System.Net.Sockets;
 using Microsoft.Data.SqlClient;
 
 namespace SolTechnology.Core.SQL.Connections;
@@ -21,6 +22,8 @@ internal static class SQLTransientErrors
         49919, 49920, 49977, 49983
     ];
 
+    // On Linux, managed SNI reports a refused connect as Number 0 wrapping SocketException(Success), so the number alone misses it.
     public static bool IsTransient(SqlException exception) =>
-        exception.Errors.Cast<SqlError>().Any(error => Numbers.Contains(error.Number));
+        exception.InnerException is SocketException
+        || exception.Errors.Cast<SqlError>().Any(error => Numbers.Contains(error.Number));
 }

@@ -78,7 +78,7 @@ public class CityRepository(ISQLConnectionFactory connectionFactory)
 
 | Failure while opening | Behaviour |
 |---|---|
-| `SqlException` with a transient error number: the list of EF Core's `SqlServerTransientExceptionDetector` (for example `233`, `1205`, `4060`, `10053`, `10054`, `10060`, `11001`, `40501`, `40613`) plus `-2`, `53`, `258` (connect timeout), and `10061` (connection refused) | Retried three times after 3, 9, and 27 seconds plus up to 1 second of jitter; the calling thread waits. |
+| `SqlException` with a transient error number: the list of EF Core's `SqlServerTransientExceptionDetector` (for example `233`, `1205`, `4060`, `10053`, `10054`, `10060`, `11001`, `40501`, `40613`) plus `-2`, `53`, `258` (connect timeout), and `10061` (connection refused), or one wrapping a `SocketException` (a refused connection on Linux) | Retried three times after 3, 9, and 27 seconds plus up to 1 second of jitter; the calling thread waits. |
 | Any other exception, for example login failure `18456` | Thrown at once; the connection is disposed. |
 
 Entity Framework uses the same connection string through `GetConnectionString()` or the configuration object:

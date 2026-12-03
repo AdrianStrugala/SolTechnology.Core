@@ -35,7 +35,9 @@ login failure `18456`, is thrown at once, and the connection is disposed wheneve
 The transient set in `SQLTransientErrors` is the list of EF Core 10's
 `SqlServerTransientExceptionDetector`, plus four numbers that matter only when opening a connection:
 `-2` (timeout), `53` (network path not found), `258` (connect timeout), and `10061` (connection
-refused). Every `SqlError` of the exception is checked, as EF Core does. Following EF Core keeps one
+refused). Every `SqlError` of the exception is checked, as EF Core does. A `SqlException` wrapping a
+`SocketException` is transient too: on Linux, SqlClient reports a refused connection as number `0`
+with an inner `SocketException`, so the number list alone misses it. Following EF Core keeps one
 widely used definition of "transient" instead of a hand-picked list, and the extra numbers keep a
 server restart, failover, or slow container start retried, as it was in 1.x. EF Core leaves `-2` out
 because a command may have run; an open has no side effect, so retrying it is safe.
