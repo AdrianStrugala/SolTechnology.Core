@@ -1,169 +1,169 @@
 {
-  "lastUpdated": "2026-12-06T06:56:20Z",
-  "totals": {
-    "packages": 32,
-    "downloads": 75421
-  },
   "packages": [
     {
       "version": "4.0.0",
-      "downloads": 27272,
-      "id": "SolTechnology.Avro.Kafka"
+      "id": "SolTechnology.Avro.Kafka",
+      "downloads": 27272
     },
     {
       "version": "4.0.0",
-      "downloads": 8182,
-      "id": "SolTechnology.Avro.Http"
+      "id": "SolTechnology.Avro.Http",
+      "downloads": 8182
     },
     {
       "version": "2.0.0",
-      "downloads": 4078,
-      "id": "SolTechnology.Core.CQRS"
+      "id": "SolTechnology.Core.CQRS",
+      "downloads": 4078
     },
     {
       "version": "0.5.0",
-      "downloads": 4037,
-      "id": "SolTechnology.Core.ApiClient"
+      "id": "SolTechnology.Core.ApiClient",
+      "downloads": 4037
     },
     {
       "version": "2.0.0",
-      "downloads": 3697,
-      "id": "SolTechnology.Core.Logging"
+      "id": "SolTechnology.Core.Logging",
+      "downloads": 3697
     },
     {
       "version": "2.0.0",
-      "downloads": 3312,
-      "id": "SolTechnology.Core.SQL"
+      "id": "SolTechnology.Core.SQL",
+      "downloads": 3312
     },
     {
       "version": "2.0.0",
-      "downloads": 3082,
-      "id": "SolTechnology.Core.Api"
+      "id": "SolTechnology.Core.Api",
+      "downloads": 3082
     },
     {
       "version": "2.0.0",
-      "downloads": 2892,
-      "id": "SolTechnology.Core.MessageBus"
+      "id": "SolTechnology.Core.MessageBus",
+      "downloads": 2892
     },
     {
       "version": "0.5.0",
-      "downloads": 2627,
-      "id": "SolTechnology.Core.BlobStorage"
+      "id": "SolTechnology.Core.BlobStorage",
+      "downloads": 2627
     },
     {
       "version": "0.5.0",
-      "downloads": 2570,
-      "id": "SolTechnology.Core.Guards"
+      "id": "SolTechnology.Core.Guards",
+      "downloads": 2570
     },
     {
       "version": "1.0.0",
-      "downloads": 2187,
-      "id": "SolTechnology.Core.Authentication"
+      "id": "SolTechnology.Core.Authentication",
+      "downloads": 2187
     },
     {
       "version": "2.0.0",
-      "downloads": 1540,
-      "id": "SolTechnology.Core.Cache"
+      "id": "SolTechnology.Core.Cache",
+      "downloads": 1540
     },
     {
       "version": "0.5.0",
-      "downloads": 1149,
-      "id": "SolTechnology.Core.Scheduler"
+      "id": "SolTechnology.Core.Scheduler",
+      "downloads": 1149
     },
     {
       "version": "2.0.0",
-      "downloads": 1103,
-      "id": "SolTechnology.Core.AUID"
+      "id": "SolTechnology.Core.AUID",
+      "downloads": 1103
     },
     {
       "version": "2.0.0",
-      "downloads": 1078,
-      "id": "SolTechnology.Core.HTTP"
+      "id": "SolTechnology.Core.HTTP",
+      "downloads": 1078
     },
     {
       "version": "2.0.0",
-      "downloads": 911,
-      "id": "SolTechnology.DateTimeZone"
+      "id": "SolTechnology.DateTimeZone",
+      "downloads": 911
     },
     {
       "version": "1.0.0",
-      "downloads": 863,
-      "id": "SolTechnology.Core.Flow"
+      "id": "SolTechnology.Core.Flow",
+      "downloads": 863
     },
     {
       "version": "2.0.0",
-      "downloads": 805,
-      "id": "SolTechnology.Core"
+      "id": "SolTechnology.Core",
+      "downloads": 805
     },
     {
       "version": "0.8.0",
-      "downloads": 563,
-      "id": "SolTechnology.Core.Story"
+      "id": "SolTechnology.Core.Story",
+      "downloads": 563
     },
     {
       "version": "2.0.0",
-      "downloads": 524,
-      "id": "SolTechnology.Core.Testing"
+      "id": "SolTechnology.Core.Testing",
+      "downloads": 524
     },
     {
       "version": "2.0.0",
-      "downloads": 447,
-      "id": "SolTechnology.Core.API.Testing"
+      "id": "SolTechnology.Core.API.Testing",
+      "downloads": 447
     },
     {
       "version": "2.0.0",
-      "downloads": 407,
-      "id": "SolTechnology.Core.SQL.Testing"
+      "id": "SolTechnology.Core.SQL.Testing",
+      "downloads": 407
     },
     {
       "version": "1.0.0",
-      "downloads": 362,
-      "id": "SolTechnology.Core.Faker"
+      "id": "SolTechnology.Core.Faker",
+      "downloads": 362
     },
     {
       "version": "4.0.0",
-      "downloads": 282,
-      "id": "SolTechnology.Avro.Cli"
+      "id": "SolTechnology.Avro.Cli",
+      "downloads": 282
     },
     {
       "version": "2.0.0",
-      "downloads": 233,
-      "id": "SolTechnology.Core.ServiceBus.Testing"
+      "id": "SolTechnology.Core.ServiceBus.Testing",
+      "downloads": 233
     },
     {
       "version": "2.0.0",
-      "downloads": 231,
-      "id": "SolTechnology.Core.HTTP.Testing"
+      "id": "SolTechnology.Core.HTTP.Testing",
+      "downloads": 231
     },
     {
       "version": "2.0.0",
-      "downloads": 205,
-      "id": "SolTechnology.Core.Tale"
+      "id": "SolTechnology.Core.Tale",
+      "downloads": 205
     },
     {
       "version": "2.0.0",
-      "downloads": 204,
-      "id": "SolTechnology.Core.Hangfire"
+      "id": "SolTechnology.Core.Hangfire",
+      "downloads": 204
     },
     {
       "version": "2.0.0",
-      "downloads": 201,
-      "id": "SolTechnology.Core.Redis.Testing"
+      "id": "SolTechnology.Core.Redis.Testing",
+      "downloads": 201
     },
     {
       "version": "2.0.0",
-      "downloads": 190,
-      "id": "SolTechnology.Core.Blob.Testing"
+      "id": "SolTechnology.Core.Blob.Testing",
+      "downloads": 190
     },
     {
       "version": "2.0.0",
-      "downloads": 187,
-      "id": "SolTechnology.Core.Blob"
+      "id": "SolTechnology.Core.Blob",
+      "downloads": 187
     },
     {
       "version": "2.0.0",
-      "downloads": 0,
-      "id": "SolTechnology.Core.Auth"
+      "id": "SolTechnology.Core.Auth",
+      "downloads": 0
     }
-  ]
+  ],
+  "lastUpdated": "2026-12-13T12:53:43Z",
+  "totals": {
+    "downloads": 75421,
+    "packages": 32
+  }
 }
