@@ -39,9 +39,15 @@ public class CalculateBestPathV1Tests
         _wireMockFixture.Fake<IGoogleHTTPClient>()
             .WithRequest(x => x.GetDurationMatrixByTollRoad(cities))
             .WithResponse(x => x.WithSuccess().WithBody(GoogleFakeApi.TollDistanceMatrix));
+        MichelinFakeApi.StubAllPairs(_wireMockFixture, cities, tollCostEur: 5);
 
         // Act
-        using var response = await BestPath(cities).Post();
+        using var response = await _apiClient
+            .CreateRequest("/api/CalculateBestPath")
+            .WithHeader("X-API-KEY", "<SECRET>")
+            .WithHeader("X-API-VERSION", "1.0")
+            .WithBody(new { Cities = cities })
+            .Post();
         var body = await response.Content.ReadAsStringAsync();
 
         // Assert
@@ -57,7 +63,12 @@ public class CalculateBestPathV1Tests
     public async Task CalculateBestPathV1_NoCities_ReturnsProblemDetails()
     {
         // Act
-        using var response = await BestPath(null).Post();
+        using var response = await _apiClient
+            .CreateRequest("/api/CalculateBestPath")
+            .WithHeader("X-API-KEY", "<SECRET>")
+            .WithHeader("X-API-VERSION", "1.0")
+            .WithBody(new { Cities = (List<City>?)null })
+            .Post();
         var body = await response.Content.ReadAsStringAsync();
 
         // Assert
@@ -67,10 +78,4 @@ public class CalculateBestPathV1Tests
         problem.GetProperty("status").GetInt32().Should().Be(400);
         problem.GetProperty("errors").EnumerateObject().Select(e => e.Name).Should().Contain("Cities");
     }
-
-    private RequestBuilder BestPath(List<City>? cities) => _apiClient
-        .CreateRequest("/api/CalculateBestPath")
-        .WithHeader("X-API-KEY", "<SECRET>")
-        .WithHeader("X-API-VERSION", "1.0")
-        .WithBody(new { Cities = cities });
 }

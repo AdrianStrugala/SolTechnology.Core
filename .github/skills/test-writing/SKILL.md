@@ -83,6 +83,8 @@ Pattern: `Method_Scenario_ExpectedOutcome`.
 
 Mandatory `// Arrange`, `// Act`, `// Assert` comments — the **one** place in the codebase where
 restating *what* in a comment is required (§8). Skip a phase only when it is genuinely empty.
+For long multi-step feature/workflow tests, use plain `// Given: ...`, `// When: ...`, `// And: ...`,
+`// Then: ...` comments instead of AAA (no Xbehave syntax, no step-runner helper).
 
 ```csharp
 [Test]

@@ -8,7 +8,7 @@ using DreamTravel.Sql.QueryBuilders;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using SolTechnology.Core;
-using SolTechnology.Core.Tale;
+using SolTechnology.Core.Cache;
 using SolTechnology.Core.Tale;
 
 namespace DreamTravel.DomainServices.CityDomain;
@@ -60,6 +60,7 @@ public class CityDomainService(
     ICityMapper cityMapper,
     DreamTripsDbContext dbContext,
     IGoogleHTTPClient googleHTTPClient,
+    IDistributedLockService lockService,
     IServiceProvider serviceProvider,
     ILogger<CityDomainService> logger)
     : TaleHandler<SaveCityInput, SaveCityContext, SaveCityResult>(serviceProvider, logger), ICityDomainService
@@ -124,6 +125,9 @@ public class CityDomainService(
 
     public async Task Save(City city)
     {
+        var lockKey = FormattableString.Invariant($"city:{Math.Round(city.Latitude, 3):F3}:{Math.Round(city.Longitude, 3):F3}");
+        await using var cityLock = await AcquireCityLock(lockKey);
+
         var input = new SaveCityInput { City = city };
         var result = await Handle(input);
 
@@ -131,6 +135,23 @@ public class CityDomainService(
         {
             throw new InvalidOperationException($"Failed to save city: {result.Error?.Message}");
         }
+    }
+
+    private async Task<IAsyncDisposable> AcquireCityLock(string lockKey)
+    {
+        var deadline = DateTime.UtcNow.AddSeconds(10);
+        while (DateTime.UtcNow < deadline)
+        {
+            var handle = await lockService.TryAcquireLock(lockKey, TimeSpan.FromSeconds(15));
+            if (handle is not null)
+            {
+                return handle;
+            }
+
+            await Task.Delay(25);
+        }
+
+        throw new TimeoutException($"Could not acquire city lock [{lockKey}] within timeout.");
     }
 
     /// <summary>

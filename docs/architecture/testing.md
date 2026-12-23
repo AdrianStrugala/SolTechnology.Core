@@ -60,18 +60,43 @@ hosted services. Test-host creation is contained to approved fixture files by an
 
 ## DreamTravel
 
-DreamTravel's unit tests and its component tests (SQL Server through `SQLFixture`, WireMock for the
-upstream APIs) run in the GitHub Actions job `dreamtravel-tests` on every trigger, and the tag
-publish waits for it ([`docs/CICD.md`](../CICD.md#dreamtravel-tests-job)). The paid Google and
-Michelin integration tests stay `[Ignore]`d, `DreamTravel.E2E.Tests` is a placeholder and stays
-out, and the Azure DevOps pipelines under `sample-tale-code-apps/DreamTravel/devOps/` are kept as a
-memento without CI coverage.
+DreamTravel's unit tests (including seeded property/oracle checks for TSP and cost limiting) and
+component tests (SQL Server through `SQLFixture`, WireMock for upstream APIs) run in the GitHub
+Actions job `dreamtravel-tests` on every trigger, and the tag publish waits for it
+([`docs/CICD.md`](../CICD.md#dreamtravel-tests-job)). Paid Google and Michelin integration tests stay
+`[Ignore]`d, and the Azure DevOps pipelines under `sample-tale-code-apps/DreamTravel/devOps/` are
+kept as a memento without CI coverage.
 
-The component tests run several hosts in one process: the shared API and Worker, and a short-lived
-Production API for the error-handling tests. Hangfire's configuration is process-wide (`AddHangfire`
-sets the static log provider and the global filter collections), so the extra host reuses the
-shared `JobStorage.Current` instead of configuring its own; otherwise its tear-down leaves Hangfire
-logging to a disposed logger factory for every later test.
+The component tests separate test suites under `tests/Component/Tests/` from shared plumbing
+(`ComponentTestsFixture.cs`, `FakeApis/`, `Infrastructure/`). Several hosts run in one process: the
+shared API and Worker, plus a short-lived Production API for error-handling tests. Hangfire's
+configuration is process-wide (`AddHangfire` sets the static log provider and global filters), so
+the extra host reuses the shared `JobStorage.Current`; tear-down disposes the hosts before
+`SqlFixture` so background workers stop querying SQL before the container shuts down.
+
+Component tests share the running SQL container and WireMock server without per-test database
+truncation — each test isolates itself with unique data. `EgressGuardHandler` blocks any outbound
+HTTP call leaving loopback, and `appsettings.tests.json` overrides each client's `Policy` subsection
+(which takes precedence over global `HttpPolicy`) with short timeouts and a high circuit-breaker
+threshold so fault-injection tests do not trip shared breakers for later tests.
+
+Test patterns exercised in DreamTravel:
+
+- **OpenAPI & UI client contracts** — `Verify.NUnit` snapshot of the `v2` OpenAPI document plus real
+  Blazor UI HTTP clients driven against the in-memory API.
+- **Security & AuthZ sweep** — automatic `EndpointDataSource` sweep verifying `401` on every
+  non-allowlisted route, alongside CORS, security headers, and Production `ProblemDetails` redaction.
+- **Architecture & wiring guards** — layer dependency boundaries, CQRS/event handler completeness,
+  and UI DI registration checks.
+- **Upstream fault injection** — per-dependency resilience tests for transient `503`/`429` retries,
+  persistent `500`s with API-key redaction, malformed payloads, graceful fallbacks, and egress blocking.
+- **Concurrency & idempotency** — parallel writes verifying deduplication (`IDistributedLockService`
+  plus unique coordinate index) and duplicate `Idempotency-Key` / concurrent workflow resumes.
+- **Property & oracle unit tests** — seeded randomized invariant checks and brute-force oracles for
+  algorithmic engines (TSP, cost limiting).
+- **Offline browser E2E (Playwright)** — self-contained SQL Server, WireMock, Kestrel API, and
+  Blazor WASM dev server on dynamic ports with route interception for config and Google Maps scripts;
+  kept out of `dreamtravel-tests` CI and run locally after `playwright.ps1 install chromium`.
 
 ## Coverage
 

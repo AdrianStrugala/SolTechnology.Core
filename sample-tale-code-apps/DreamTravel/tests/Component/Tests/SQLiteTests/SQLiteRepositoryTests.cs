@@ -271,8 +271,16 @@ public class SQLiteRepositoryTests
     [Test]
     public async Task SaveAsync_ShouldBeThreadSafe()
     {
-        var storyIds = Enumerable.Range(0, 50).Select(_ => Auid.New("TST")).ToList();
+        // Arrange
+        var uniqueIds = new HashSet<Auid>();
+        while (uniqueIds.Count < 50)
+        {
+            uniqueIds.Add(Auid.New("TST"));
+        }
 
+        var storyIds = uniqueIds.ToList();
+
+        // Act
         var tasks = storyIds.Select((id, i) => Task.Run(async () =>
         {
             var instance = new TaleInstance
@@ -280,11 +288,13 @@ public class SQLiteRepositoryTests
                 TaleId = id, HandlerTypeName = "ConcurrentHandler", Status = TaleStatus.Running,
                 Context = $"{{\"index\":{i}}}", CreatedAt = DateTime.UtcNow, LastUpdatedAt = DateTime.UtcNow
             };
-            await _repository.Save(instance, CancellationToken.None);
+            var saveResult = await _repository.Save(instance, CancellationToken.None);
+            saveResult.IsSuccess.Should().BeTrue();
         }));
 
         await Task.WhenAll(tasks);
 
+        // Assert
         foreach (var (id, i) in storyIds.Select((id, i) => (id, i)))
         {
             var retrieved = await _repository.FindById(id, CancellationToken.None);

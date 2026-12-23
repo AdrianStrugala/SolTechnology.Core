@@ -1,17 +1,19 @@
+using System.Net;
+using System.Text.Json;
 using DreamTravel.Domain.Cities;
 using DreamTravel.FunctionalTests.FakeApis;
 using DreamTravel.GeolocationDataClients.GoogleApi;
+using DreamTravel.Queries.CalculateBestPath;
 using FluentAssertions;
 using SolTechnology.Core.HTTP;
 using SolTechnology.Core.HTTP.Testing;
-using DreamTravel.Queries.CalculateBestPath;
 
 namespace DreamTravel.FunctionalTests.Trips
 {
     public class CalculateBestPathFeatureTest
     {
-        private HttpClient _apiClient;
-        private WireMockFixture _wireMockFixture;
+        private HttpClient _apiClient = null!;
+        private WireMockFixture _wireMockFixture = null!;
 
         [SetUp]
         public void Setup()
@@ -23,7 +25,7 @@ namespace DreamTravel.FunctionalTests.Trips
         [Test]
         public async Task FindsOptimalPath()
         {
-            // "Given is list of cities".x(() =>
+            // Given: a list of cities
             var cities = new List<City>
             {
                 new() { Name = "Wroclaw", Latitude = 51.107883, Longitude = 17.038538, Country = "Poland" },
@@ -32,7 +34,7 @@ namespace DreamTravel.FunctionalTests.Trips
                 new() { Name = "Barcelona", Latitude = 41.390205, Longitude = 2.154007, Country = "Spain" }
             };
 
-            // "Given is fake google city API".x(() =>
+            // Given: stubbed Google geocoding, distance matrix, and Michelin toll APIs
             foreach (var city in cities)
             {
                 _wireMockFixture.Fake<IGoogleHTTPClient>()
@@ -42,7 +44,6 @@ namespace DreamTravel.FunctionalTests.Trips
                         .WithBody(GoogleFakeApi.BuildGeocodingResponse(city)));
             }
 
-            // "Given is fake google distance API".x(() =>
             _wireMockFixture.Fake<IGoogleHTTPClient>()
                 .WithRequest(x => x.GetDurationMatrixByFreeRoad(cities))
                 .WithResponse(x => x.WithSuccess().WithBody(GoogleFakeApi.FreeDistanceMatrix));
@@ -51,7 +52,9 @@ namespace DreamTravel.FunctionalTests.Trips
                 .WithRequest(x => x.GetDurationMatrixByTollRoad(cities))
                 .WithResponse(x => x.WithSuccess().WithBody(GoogleFakeApi.TollDistanceMatrix));
 
-            // "When user searches for location of each of the cities".x(async () =>
+            MichelinFakeApi.StubAllPairs(_wireMockFixture, cities, tollCostEur: 5);
+
+            // When: user searches for the location of each city
             foreach (var city in cities)
             {
                 var findCityByNameResponse = await _apiClient
@@ -64,7 +67,7 @@ namespace DreamTravel.FunctionalTests.Trips
                 findCityByNameResponse.Should().BeEquivalentTo(city);
             }
 
-            // "And when user searches for the best path".x(async () =>
+            // And: user requests the best path between them
             var apiResponse = await _apiClient
                 .CreateRequest("/api/CalculateBestPath")
                 .WithHeader("X-API-KEY", "<SECRET>")
@@ -72,10 +75,10 @@ namespace DreamTravel.FunctionalTests.Trips
                 .WithBody(new { Cities = cities })
                 .Post<CalculateBestPathResult>();
 
+            // Then: returned path is optimal and selects profitable toll roads
             apiResponse.Should().NotBeNull();
             var paths = apiResponse.BestPaths;
 
-            // "Then returned path is optimal".x(() =>
             paths[0].StartingCity.Name.Should().Be("Wroclaw");
             paths[0].StartingCity.Country.Should().Be("Poland");
             paths[0].EndingCity.Name.Should().Be("Vienna");
@@ -90,6 +93,33 @@ namespace DreamTravel.FunctionalTests.Trips
             paths[2].StartingCity.Country.Should().Be("Italy");
             paths[2].EndingCity.Name.Should().Be("Barcelona");
             paths[2].EndingCity.Country.Should().Be("Spain");
+
+            paths.Should().Contain(p => p.OptimalCost > 0, "profitable toll roads from Michelin must be selected");
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
+        public async Task CalculateBestPath_FewerThanTwoCities_ReturnsValidationProblemDetails(int cityCount)
+        {
+            // Arrange
+            var cities = Enumerable.Range(0, cityCount)
+                .Select(i => new City { Name = $"City{i}", Latitude = 50 + i, Longitude = 17 + i, Country = "Poland" })
+                .ToList();
+
+            // Act
+            using var response = await _apiClient
+                .CreateRequest("/api/CalculateBestPath")
+                .WithHeader("X-API-KEY", "<SECRET>")
+                .WithHeader("X-API-VERSION", "2.0")
+                .WithBody(new { Cities = cities })
+                .Post();
+            var body = await response.Content.ReadAsStringAsync();
+
+            // Assert
+            response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+            var problem = JsonDocument.Parse(body).RootElement;
+            problem.GetProperty("status").GetInt32().Should().Be(400);
+            problem.GetProperty("errors").EnumerateObject().Select(e => e.Name).Should().Contain("Cities");
         }
     }
 }

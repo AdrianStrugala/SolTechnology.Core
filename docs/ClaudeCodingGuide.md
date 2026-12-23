@@ -389,7 +389,9 @@ tests/Unit/DreamTravel.Queries.UnitTests/
 - Test class field: `_sut` for the system under test. Dependencies frozen via `fixture.Freeze<T>()`.
 - Test name format: `Method_Scenario_ExpectedOutcome` (`Execute_ShouldPopulateContextWithRoadData`, `Resume_AfterPause_CompletesTale_AndPersistsTerminalState`).
 - One arrange / one act / one assert *block* per test — but multiple related assertions inside the assert block are encouraged (denser tests > more tests).
-- **Mark the three blocks with `// Arrange`, `// Act`, `// Assert` comments.** This is the one place where comments restating *what* is allowed (and required) — they delimit the test phases, which makes scanning failures and reviewing tests dramatically faster. Skip a phase only when it is genuinely empty (e.g. a parameterless `// Act` for a static call). Example (`StartStory` / `ResumeStory` are the framework's API names):
+- **Mark the three blocks with `// Arrange`, `// Act`, `// Assert` comments.** This is the one place where comments restating *what* is allowed (and required) — they delimit the test phases, which makes scanning failures and reviewing tests dramatically faster. Skip a phase only when it is genuinely empty (e.g. a parameterless `// Act` for a static call).
+  - For long multi-step feature/workflow tests (multiple sequential user actions and assertions, e.g. `CalculateBestPathFeatureTest`, `SampleOrderWorkflowTests`), use clean Gherkin-style `// Given: ...`, `// When: ...`, `// And: ...`, `// Then: ...` comments instead of AAA — plain comments only, no Xbehave `.x(() =>` syntax and no step-runner helper.
+  Example (`StartStory` / `ResumeStory` are the framework's API names):
   ```csharp
   [Test]
   public async Task Resume_AfterPause_CompletesTale_AndPersistsTerminalState()

@@ -17,7 +17,8 @@ public class FindCityByNameQueryValidator : AbstractValidator<FindCityByNameQuer
     {
         RuleFor(x => x.Name)
             .NotNull()
-            .NotEmpty();
+            .NotEmpty()
+            .MaximumLength(100);
     }
 }
 

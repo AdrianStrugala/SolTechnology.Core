@@ -50,6 +50,7 @@ public class Program
         //CACHE
         var cacheConfiguration = builder.Configuration.GetSection("Cache").Get<CacheConfiguration>()!;
         builder.Services.AddSolLocalCache(cacheConfiguration);
+        builder.Services.AddSolLocalLock();
 
         //CQRS
         builder.Services.AddSolCQRS(o => o.RegisterEventsFromAssembly(typeof(Program).Assembly));

@@ -17,6 +17,7 @@ public static class ServiceCollectionExtensions
         {
             var client = new HttpClient { BaseAddress = new Uri(apiConfig.BaseUrl) };
             client.DefaultRequestHeaders.Add("X-Api-Key", apiConfig.ApiKey);
+            client.DefaultRequestHeaders.Add("X-API-VERSION", "2.0");
             return client;
         });
 

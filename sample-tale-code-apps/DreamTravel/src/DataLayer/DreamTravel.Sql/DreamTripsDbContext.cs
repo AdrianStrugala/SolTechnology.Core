@@ -54,10 +54,4 @@ public partial class DreamTripsDbContext : DbContext
             }
         }
     }
-
-    public override void Dispose()
-    {
-        SaveChanges();
-        base.Dispose();
-    }
 }

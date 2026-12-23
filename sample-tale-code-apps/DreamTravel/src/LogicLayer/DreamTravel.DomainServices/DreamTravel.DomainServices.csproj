@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <ItemGroup>
+      <ProjectReference Include="..\..\..\..\..\src\SolTechnology.Core.Cache\SolTechnology.Core.Cache.csproj" />
       <ProjectReference Include="..\..\..\..\..\src\SolTechnology.Core.SQL\SolTechnology.Core.SQL.csproj" />
       <ProjectReference Include="..\..\DataLayer\DreamTravel.GeolocationDataClients\DreamTravel.GeolocationDataClients.csproj" />
       <ProjectReference Include="..\..\DataLayer\DreamTravel.Sql\DreamTravel.Sql.csproj" />

@@ -1,5 +1,17 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Playwright.NUnit" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\..\src\SolTechnology.Core.Testing\SolTechnology.Core.Testing.csproj" />
+        <ProjectReference Include="..\..\..\..\src\SolTechnology.Core.SQL.Testing\SolTechnology.Core.SQL.Testing.csproj" />
+        <ProjectReference Include="..\..\..\..\src\SolTechnology.Core.HTTP.Testing\SolTechnology.Core.HTTP.Testing.csproj" />
+        <ProjectReference Include="..\..\src\DreamTravel.Domain\DreamTravel.Domain.csproj" />
+        <ProjectReference Include="..\..\src\Presentation\DreamTravel.Api\DreamTravel.Api.csproj" ReferenceOutputAssembly="false" />
+        <ProjectReference Include="..\..\src\Presentation\DreamTravel.Ui\DreamTravel.Ui.csproj" ReferenceOutputAssembly="false" />
+    </ItemGroup>
 
     <ItemGroup>
         <Using Include="NUnit.Framework" />

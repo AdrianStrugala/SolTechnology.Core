@@ -13,3 +13,6 @@ GO
 
 CREATE UNIQUE INDEX [UX_City_CityId] ON [dbo].[City] ([CityId])
 GO
+
+CREATE UNIQUE INDEX [UX_City_Coordinates] ON [dbo].[City] ([Latitude], [Longitude])
+GO

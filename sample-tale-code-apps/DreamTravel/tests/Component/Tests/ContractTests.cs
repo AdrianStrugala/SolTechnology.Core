@@ -25,9 +25,11 @@ public class ContractTests
     [Test]
     public async Task ContractTest_reviewChangesToTheApi()
     {
+        // Act
         OpenApiDocument doc = _swaggerProvider.GetSwagger("v2", null, "/");
         string swaggerFile = await doc.SerializeAsYamlAsync(OpenApiSpecVersion.OpenApi3_0);
 
+        // Assert
         await Verify(swaggerFile);
     }
 }

@@ -1,4 +1,5 @@
-﻿using System.Xml;
+﻿using System.Globalization;
+using System.Xml;
 using DreamTravel.Domain.Cities;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -27,8 +28,12 @@ namespace DreamTravel.GeolocationDataClients.MichelinApi
 
             try
             {
+                var originLng = origin.Longitude.ToString(CultureInfo.InvariantCulture);
+                var originLat = origin.Latitude.ToString(CultureInfo.InvariantCulture);
+                var destLng = destination.Longitude.ToString(CultureInfo.InvariantCulture);
+                var destLat = destination.Latitude.ToString(CultureInfo.InvariantCulture);
                 string url =
-                    $"http://apir.viamichelin.com/apir/1/route.xml/fra?steps=1:e:{origin.Longitude}:{origin.Latitude};1:e:{destination.Longitude}:{destination.Latitude}&authkey={_options.Key}";
+                    $"apir/1/route.xml/fra?steps=1:e:{originLng}:{originLat};1:e:{destLng}:{destLat}&authkey={_options.Key}";
 
                 var response = await _httpClient.GetStringAsync(url);
                 XmlDocument doc = new XmlDocument();
@@ -36,11 +41,11 @@ namespace DreamTravel.GeolocationDataClients.MichelinApi
 
                 XmlNode node =
                     doc.DocumentElement?.SelectSingleNode("/response/iti/header/summaries/summary/tollCost/car");
-                var tollCost = Convert.ToDouble(node?.InnerText);
+                var tollCost = Convert.ToDouble(node?.InnerText, CultureInfo.InvariantCulture);
 
                 XmlNode vinietaNode =
                     doc.DocumentElement?.SelectSingleNode("/response/iti/header/summaries/summary/CCZCost/car");
-                var vinietaCost = Convert.ToDouble(vinietaNode?.InnerText);
+                var vinietaCost = Convert.ToDouble(vinietaNode?.InnerText, CultureInfo.InvariantCulture);
 
 
                 return (tollCost / 100, vinietaCost / 100);

@@ -15,16 +15,14 @@ public class GraphService
 
     public async Task<List<Intersection>> GetNodesAsync()
     {
-        var url = $"/api/projects/nodes";
-        var resp = await _http.GetFromJsonAsync<Result<List<Intersection>>>(url);
-        return resp?.Data ?? new List<Intersection>();
+        var url = "/api/projects/nodes";
+        return await _http.GetFromJsonAsync<List<Intersection>>(url) ?? new List<Intersection>();
     }
 
     public async Task<List<Street>> GetStreetsAsync()
     {
-        var url = $"/api/projects/streets";
-        var resp = await _http.GetFromJsonAsync<Result<List<Street>>>(url);
-        return resp?.Data ?? new List<Street>();
+        var url = "/api/projects/streets";
+        return await _http.GetFromJsonAsync<List<Street>>(url) ?? new List<Street>();
     }
         
     /// <summary>

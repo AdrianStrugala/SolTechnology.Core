@@ -24,7 +24,7 @@ namespace DreamTravel.GeolocationDataClients.GoogleApi
             try
             {
                 using var request = await httpClient
-                    .CreateRequest($"maps/api/geocode/json?address={cityName}&key={_options.Key}")
+                    .CreateRequest($"maps/api/geocode/json?address={Uri.EscapeDataString(cityName)}&key={_options.Key}")
                     .Get();
                 request.EnsureSuccessStatusCode();
 

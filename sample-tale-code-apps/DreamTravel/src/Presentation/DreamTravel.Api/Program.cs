@@ -112,6 +112,7 @@ public class Program
 
         //The rest
         builder.Services.AddSolLocalCache();
+        builder.Services.AddSolLocalLock();
         builder.Services.AddSolLogging();
         builder.Services.AddSolChronicle(builder.Configuration);
         builder.Services.LogDetail(

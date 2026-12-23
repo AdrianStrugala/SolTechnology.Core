@@ -1,4 +1,5 @@
-﻿using DreamTravel.Domain.Cities;
+﻿using System.Globalization;
+using DreamTravel.Domain.Cities;
 using Newtonsoft.Json.Linq;
 using SolTechnology.Core;
 using SolTechnology.Core.Errors;
@@ -9,7 +10,9 @@ namespace DreamTravel.GeolocationDataClients.GoogleApi
     {
         public async Task<Result<City>> GetNameOfCity(City city)
         {
-            string url = $"https://maps.googleapis.com/maps/api/geocode/json?latlng={city.Latitude},{city.Longitude}&sensor=false&key={_options.Key}";
+            var lat = city.Latitude.ToString(CultureInfo.InvariantCulture);
+            var lng = city.Longitude.ToString(CultureInfo.InvariantCulture);
+            string url = $"maps/api/geocode/json?latlng={lat},{lng}&sensor=false&key={_options.Key}";
 
             try
             {

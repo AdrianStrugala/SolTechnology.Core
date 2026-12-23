@@ -1,16 +1,17 @@
 using System.Net.Http.Json;
+using System.Text.Json;
 using DreamTravel.Domain.Cities;
 using DreamTravel.Ui.Models;
-using SolTechnology.Core.CQRS;
+using SolTechnology.Core;
 
 namespace DreamTravel.Ui.Services;
 
 public class TspService : ITspService
 {
     private readonly HttpClient _http;
-    private const string FindCityByNameUrl = "/api/v2/FindCityByName";
-    private const string FindCityByCoordinatesUrl = "/api/v2/FindCityByCoordinates";
-    private const string CalculateBestPathUrl = "/api/v2/CalculateBestPath";
+    private const string FindCityByNameUrl = "/api/FindCityByName";
+    private const string FindCityByCoordinatesUrl = "/api/FindCityByCoordinates";
+    private const string CalculateBestPathUrl = "/api/CalculateBestPath";
 
     public TspService(HttpClient http) => _http = http;
 
@@ -19,10 +20,13 @@ public class TspService : ITspService
         try
         {
             var response = await _http.PostAsJsonAsync(FindCityByNameUrl, new { name });
-            response.EnsureSuccessStatusCode();
+            if (!response.IsSuccessStatusCode)
+            {
+                return Result<City>.Fail(await ReadErrorMessageAsync(response));
+            }
 
-            var result = await response.Content.ReadFromJsonAsync<Result<City>>();
-            return result ?? Result<City>.Fail("Failed to deserialize response");
+            var city = await response.Content.ReadFromJsonAsync<City>();
+            return city is not null ? Result<City>.Success(city) : Result<City>.Fail("Failed to deserialize response");
         }
         catch (HttpRequestException ex)
         {
@@ -39,10 +43,13 @@ public class TspService : ITspService
         try
         {
             var response = await _http.PostAsJsonAsync(FindCityByCoordinatesUrl, new { lat, lng });
-            response.EnsureSuccessStatusCode();
+            if (!response.IsSuccessStatusCode)
+            {
+                return Result<City>.Fail(await ReadErrorMessageAsync(response));
+            }
 
-            var result = await response.Content.ReadFromJsonAsync<Result<City>>();
-            return result ?? Result<City>.Fail("Failed to deserialize response");
+            var city = await response.Content.ReadFromJsonAsync<City>();
+            return city is not null ? Result<City>.Success(city) : Result<City>.Fail("Failed to deserialize response");
         }
         catch (HttpRequestException ex)
         {
@@ -60,10 +67,15 @@ public class TspService : ITspService
         {
             var query = new CalculateBestPathQuery { Cities = cities };
             var response = await _http.PostAsJsonAsync(CalculateBestPathUrl, query);
-            response.EnsureSuccessStatusCode();
+            if (!response.IsSuccessStatusCode)
+            {
+                return Result<CalculateBestPathResult>.Fail(await ReadErrorMessageAsync(response));
+            }
 
-            var result = await response.Content.ReadFromJsonAsync<Result<CalculateBestPathResult>>();
-            return result ?? Result<CalculateBestPathResult>.Fail("Failed to deserialize response");
+            var result = await response.Content.ReadFromJsonAsync<CalculateBestPathResult>();
+            return result is not null
+                ? Result<CalculateBestPathResult>.Success(result)
+                : Result<CalculateBestPathResult>.Fail("Failed to deserialize response");
         }
         catch (HttpRequestException ex)
         {
@@ -73,6 +85,24 @@ public class TspService : ITspService
         {
             return Result<CalculateBestPathResult>.Fail($"Unexpected error: {ex.Message}");
         }
+    }
+
+    private static async Task<string> ReadErrorMessageAsync(HttpResponseMessage response)
+    {
+        var body = await response.Content.ReadAsStringAsync();
+        try
+        {
+            using var doc = JsonDocument.Parse(body);
+            if (doc.RootElement.TryGetProperty("title", out var title) && !string.IsNullOrWhiteSpace(title.GetString()))
+            {
+                return title.GetString()!;
+            }
+        }
+        catch (JsonException)
+        {
+        }
+
+        return $"HTTP {(int)response.StatusCode} ({response.ReasonPhrase})";
     }
 
     public static string FormatTimeFromSeconds(double totalSeconds)

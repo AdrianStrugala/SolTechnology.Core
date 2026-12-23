@@ -13,7 +13,7 @@ public class AlternativeNameEntityConfiguration : IEntityTypeConfiguration<Alter
 
         builder.Property(e => e.AlternativeName)
             .IsRequired()
-            .HasMaxLength(200);
+            .HasMaxLength(100);
 
         builder.HasIndex(e => e.AlternativeName);
         builder.HasIndex("CityId");

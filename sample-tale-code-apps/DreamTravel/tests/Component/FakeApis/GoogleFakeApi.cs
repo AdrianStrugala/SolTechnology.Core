@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Collections.Generic;
 using System.Text;
 using System.Threading.Tasks;
@@ -84,7 +85,21 @@ namespace DreamTravel.FunctionalTests.FakeApis
 
         public Task<Result<City>> GetNameOfCity(City city)
         {
-            throw new System.NotImplementedException();
+            var lat = city.Latitude.ToString(CultureInfo.InvariantCulture);
+            var lng = city.Longitude.ToString(CultureInfo.InvariantCulture);
+
+            var request = Request
+                .Create()
+                .UsingGet()
+                .WithPath(new WildcardMatcher($"/{BaseUrl}/maps/api/geocode/json"))
+                // WireMock splits query values on commas, so match lat and lng as parts.
+                .WithParam("latlng", [lat, lng])
+                .WithParam("sensor", "false")
+                .WithParam("key", "googleKey");
+
+            Provider = BuildRequest(request);
+
+            return default!;
         }
 
         internal static string TollDistanceMatrix = @"

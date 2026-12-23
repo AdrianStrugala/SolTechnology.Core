@@ -19,29 +19,32 @@ public sealed class SecurityHeadersTests
     [Test]
     public async Task Api_Response_Contains_Strict_Security_Headers()
     {
+        // Act
         var response = await _client.GetAsync("/api/FindCityByName?cityName=test");
 
+        // Assert
         response.Headers.GetValues("Content-Security-Policy").Should()
-            .ContainSingle("default-src 'none'; frame-ancestors 'none'");
+            .Equal("default-src 'none'; frame-ancestors 'none'");
         response.Headers.GetValues("X-Content-Type-Options").Should()
-            .ContainSingle("nosniff");
+            .Equal("nosniff");
         response.Headers.GetValues("Referrer-Policy").Should()
-            .ContainSingle("no-referrer");
+            .Equal("no-referrer");
     }
 
     [Test]
     public async Task Swagger_Path_Gets_Relaxed_CSP()
     {
+        // Act
         var response = await _client.GetAsync("/swagger/index.html");
 
+        // Assert
         var csp = response.Headers.GetValues("Content-Security-Policy").Single();
         csp.Should().Contain("'self'");
         csp.Should().Contain("'unsafe-inline'");
         csp.Should().NotBe("default-src 'none'; frame-ancestors 'none'");
 
-        // Other headers still strict
         response.Headers.GetValues("X-Content-Type-Options").Should()
-            .ContainSingle("nosniff");
+            .Equal("nosniff");
     }
 }
 

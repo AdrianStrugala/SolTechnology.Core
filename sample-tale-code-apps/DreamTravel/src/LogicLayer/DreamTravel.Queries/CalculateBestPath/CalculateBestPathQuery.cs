@@ -21,6 +21,8 @@ public class CalculateBestPathQueryValidator : AbstractValidator<CalculateBestPa
     public CalculateBestPathQueryValidator()
     {
         RuleFor(x => x.Cities)
-            .NotNull();
+            .NotNull()
+            .Must(cities => cities is { Count: >= 2 })
+            .WithMessage("At least two cities are required.");
     }
 }
