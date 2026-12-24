@@ -17,6 +17,6 @@
       (public symbol rename or removal, version bump, `Directory.Build.props` analyser settings,
       new external dependency in `src/`) without the maintainer's agreement.
 - [ ] Dependency floor: if a version in the "Library and testing-kit dependencies" group of
-      `Directory.Packages.props` changed, `canonical-versions.md` and the unreleased section of
-      `CHANGELOG.md` are updated in this PR ([CONTRIBUTING.md](https://github.com/AdrianStrugala/SolTechnology.Core/blob/master/CONTRIBUTING.md#dependency-floors)).
+      `Directory.Packages.props` changed, the unreleased section of `CHANGELOG.md` is updated in
+      this PR ([CONTRIBUTING.md](https://github.com/AdrianStrugala/SolTechnology.Core/blob/master/CONTRIBUTING.md#dependency-floors)).
 - [ ] Docs under `docs/` match the change.

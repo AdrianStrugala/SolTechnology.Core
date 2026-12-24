@@ -9,7 +9,11 @@
   <ItemGroup>
     <PackageReference Include="Aspire.Hosting.AppHost" />
     <PackageReference Include="Aspire.Hosting.SqlServer" />
+    <!-- GHSA-jhxf-6qff-p2jg via Aspire.Hosting.SqlServer; remove when it depends on Microsoft.Bcl.Cryptography >= 10.0.16. -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
     <PackageReference Include="Neo4j.Driver" />
+    <!-- GHSA-r5w3-c3gf-w53h via Aspire.Hosting; remove when it depends on YamlDotNet >= 18.1.2. -->
+    <PackageReference Include="YamlDotNet" />
   </ItemGroup>
 
   <ItemGroup>

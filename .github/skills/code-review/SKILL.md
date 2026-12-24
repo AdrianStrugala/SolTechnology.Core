@@ -73,7 +73,7 @@ sections. Note any module-specific convention the diff violates.
 - Every new injectable type is registered in its module's `ModuleInstaller.cs`.
 - No new warnings under `TreatWarningsAsErrors=true`
   ([src/Directory.Build.props](../../../src/Directory.Build.props)).
-- Package versions match
+- Package versions live only in `Directory.Packages.props` and follow the rules and anti-stack in
   [`package-management/references/canonical-versions.md`](../package-management/references/canonical-versions.md);
   do not hard-code a remembered version in the review.
 - Any `NU1605` / `NU190x` warning surfaced by the diff → hand off to

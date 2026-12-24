@@ -118,7 +118,7 @@ revoke the key.
   annotated tag object; for a lightweight tag the plain ref is already the commit).
 - There are no scheduled version-update PRs. NuGet packages and actions are updated by hand through
   the [package-management skill](../.github/skills/package-management/SKILL.md), and a floor change
-  carries the `canonical-versions.md` and `CHANGELOG.md` updates from
+  carries the `CHANGELOG.md` update from
   [CONTRIBUTING.md](../CONTRIBUTING.md#dependency-floors). Bump `upload-artifact` and
   `download-artifact` (which runs only on tags) together.
 - After the tests, the `build` job runs

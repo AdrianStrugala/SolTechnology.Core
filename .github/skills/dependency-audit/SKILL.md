@@ -80,9 +80,9 @@ by NuGet:
 Pick the first option that applies:
 
 1. **Bump the parent** to a patched version. Verify the new version exists on
-   [nuget.org](https://www.nuget.org/) and matches
-   [`package-management/references/canonical-versions.md`](../package-management/references/canonical-versions.md)
-   when listed there. Update the canonical table if the bumped version is new or higher.
+   [nuget.org](https://www.nuget.org/) and respects the family-alignment, license-cap, and
+   anti-stack rules in
+   [`package-management/references/canonical-versions.md`](../package-management/references/canonical-versions.md).
 
    Versions live in the root `Directory.Packages.props` (Central Package Management), so the bump
    is one line there:
@@ -159,8 +159,8 @@ page after delivery.
 - [ ] `dotnet build SolTechnology.Core.slnx | grep NU190` is empty.
 - [ ] The fix is at the parent seam, not at every leaf.
 - [ ] No new entry in `<NoWarn>` or `<WarningsNotAsErrors>` for an `NU190x` code.
-- [ ] `package-management/references/canonical-versions.md` reflects the new version when the
-      bumped package is listed there.
+- [ ] Bump respects family alignment, license caps, and anti-stack rules in
+      `package-management/references/canonical-versions.md`.
 - [ ] Commit body cites the CVE / advisory and the removal trigger if an override was used.
 - [ ] Sample-app build also green if the fix touches a project they depend on transitively.
 
@@ -174,9 +174,9 @@ page after delivery.
   `Azure.Messaging.ServiceBus`). That is a planned feature — hand off to
   [`implementation-planning`](../../agents/implementation-planning.agent.md).
 - DO NOT add an override without an inline comment citing the CVE and removal trigger.
-- DO NOT bump a package without checking
+- DO NOT bump a package without checking the rules and anti-stack in
   [`package-management/references/canonical-versions.md`](../package-management/references/canonical-versions.md).
-  A CVE fix is no excuse for drift.
+  A CVE fix is no excuse for breaking family alignment or license caps.
 - DO NOT improvise a freehand audit flow when this skill is unavailable. STOP and tell the user
   `dependency-audit` is required (CLAUDE.md §3). The masking-by-override anti-pattern is exactly
   what this skill exists to prevent.

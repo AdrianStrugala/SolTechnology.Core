@@ -33,10 +33,10 @@ example `dotnet test sample-tale-code-apps/DreamTravel/tests/Component`.
 
 The item group "Library and testing-kit dependencies" in `Directory.Packages.props` sets the minimum
 versions every published package asks of its consumers. A PR that changes a version in that group
-must, in the same PR:
-
-1. update [`canonical-versions.md`](.github/skills/package-management/references/canonical-versions.md);
-2. add a line to the unreleased section of [`CHANGELOG.md`](CHANGELOG.md) naming the new floor.
+must follow the rules in
+[`canonical-versions.md`](.github/skills/package-management/references/canonical-versions.md) and,
+in the same PR, add a line to the unreleased section of [`CHANGELOG.md`](CHANGELOG.md) naming the
+new floor.
 
 Version bumps are done by hand through the
 [package-management skill](.github/skills/package-management/SKILL.md); there are no scheduled

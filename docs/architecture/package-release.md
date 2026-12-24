@@ -64,7 +64,7 @@ deprecation. Details are in [`docs/CICD.md`](../CICD.md).
 Every action in the workflows is pinned to a full commit SHA with its release as a comment, so a
 moved tag cannot change what runs next to the NuGet key. Package and action versions move only by
 hand, through the package-management skill, so every floor raise is a deliberate PR that carries
-its `canonical-versions.md` and `CHANGELOG.md` lines
+its `CHANGELOG.md` line
 ([CONTRIBUTING.md](../../CONTRIBUTING.md#dependency-floors)). What is automated is the
 vulnerability check: after the tests, the `build` job fails on any vulnerable package, direct or
 transitive, and because `publish` needs `build`, a known CVE never ships. Details are in
